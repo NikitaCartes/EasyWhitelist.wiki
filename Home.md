@@ -1,5 +1,9 @@
 # EasyWhitelist
 
+<!-- site-link -->
+This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/EasyWhitelist/) with a Russian translation.
+<!-- /site-link -->
+
 Changes the whitelist, the ban list and the operator list from UUID-based to name-based, so that these lists work on offline-mode servers. Server-side only.
 
 On Fabric, the mod requires [Fabric API](https://modrinth.com/mod/fabric-api).
