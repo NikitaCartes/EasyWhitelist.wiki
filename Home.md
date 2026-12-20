@@ -1,23 +1,23 @@
+---
+source: a3dfe2257c408feeba7a8088a455ffdade85224d
+---
+
 # EasyWhitelist
 
-<!-- site-link -->
-This wiki is also on the [wiki site](https://nikitacartes.github.io/NikitaCartesWiki/EasyWhitelist/) with a Russian translation.
-<!-- /site-link -->
+Меняет белый список, бан-лист и список операторов с UUID на имена, чтобы эти списки работали на серверах в offline-режиме. Только для сервера.
 
-Changes the whitelist, the ban list and the operator list from UUID-based to name-based, so that these lists work on offline-mode servers. Server-side only.
+На Fabric моду требуется [Fabric API](https://modrinth.com/mod/fabric-api).
 
-On Fabric, the mod requires [Fabric API](https://modrinth.com/mod/fabric-api).
+## Списки по именам
 
-## Name-based lists
+Сервер ищет игрока в `whitelist.json`, `banned-players.json` и `ops.json` по имени игрока, а не по UUID:
 
-The server finds a player in `whitelist.json`, `banned-players.json` and `ops.json` by the player name, not by the UUID:
+- Сравнение имён учитывает регистр. `Steve` и `steve` — два разных игрока
+- Игрок, который сменил имя, больше не совпадает со старой записью
+- В каждой записи по-прежнему должны быть `uuid` и `name`. `uuid` должен быть правильного формата, но подходит любое значение
+- Блокировки по IP не меняются.
 
-- The name comparison is case-sensitive. `Steve` and `steve` are two different players
-- A player who changes their name does not match the old entry any more
-- Each entry must still contain a `uuid` and a `name`. The `uuid` must have the correct format, but any value is accepted
-- IP bans do not change.
-
-Example entry:
+Пример записи:
 
 ```json
 {
@@ -26,48 +26,48 @@ Example entry:
 }
 ```
 
-## Commands
+## Команды
 
-Each command takes one name and stores the name exactly as typed. When the player is online, the entry gets the UUID of that player. Otherwise the entry gets the offline-mode UUID of the name.
+Каждая команда принимает одно имя и сохраняет его точно так, как введено. Если игрок онлайн, запись получает UUID этого игрока. Иначе запись получает offline-UUID имени.
 
-| Command                        | Permission                                    | Operator level | Description                                       |
-|--------------------------------|-----------------------------------------------|----------------|---------------------------------------------------|
-| `/easywhitelist add <name>`    | `easywhitelist.commands.easywhitelist.add`    | 3              | Adds the name to the whitelist.                   |
-| `/easywhitelist remove <name>` | `easywhitelist.commands.easywhitelist.remove` | 3              | Removes the name from the whitelist.              |
-| `/easyban <name> [<reason>]`   | `easywhitelist.commands.easyban`              | 3              | Bans the name and kicks the player when online.   |
-| `/easypardon <name>`           | `easywhitelist.commands.easypardon`           | 3              | Removes the name from the ban list.               |
-| `/easyop <name>`               | `easywhitelist.commands.easyop`               | 4              | Adds the name to the operator list.               |
-| `/easydeop <name>`             | `easywhitelist.commands.easydeop`             | 4              | Removes the name from the operator list.          |
+| Команда                        | Право                                         | Уровень оператора | Описание                                            |
+|--------------------------------|-----------------------------------------------|-------------------|-----------------------------------------------------|
+| `/easywhitelist add <name>`    | `easywhitelist.commands.easywhitelist.add`    | 3                 | Добавляет имя в белый список.                       |
+| `/easywhitelist remove <name>` | `easywhitelist.commands.easywhitelist.remove` | 3                 | Удаляет имя из белого списка.                       |
+| `/easyban <name> [<reason>]`   | `easywhitelist.commands.easyban`              | 3                 | Банит имя и выгоняет игрока, если он онлайн.        |
+| `/easypardon <name>`           | `easywhitelist.commands.easypardon`           | 3                 | Удаляет имя из бан-листа.                           |
+| `/easyop <name>`               | `easywhitelist.commands.easyop`               | 4                 | Добавляет имя в список операторов.                  |
+| `/easydeop <name>`             | `easywhitelist.commands.easydeop`             | 4                 | Удаляет имя из списка операторов.                   |
 
-The `/easywhitelist` command also needs `easywhitelist.commands.easywhitelist.root` (operator level 3).
+Команде `/easywhitelist` также нужно право `easywhitelist.commands.easywhitelist.root` (уровень оператора 3).
 
-The vanilla commands `/whitelist`, `/ban`, `/pardon`, `/op` and `/deop` still work.
+Ванильные команды `/whitelist`, `/ban`, `/pardon`, `/op` и `/deop` продолжают работать.
 
-## Permissions
+## Права
 
-Permissions work on Fabric only:
+Права работают только на Fabric:
 
-- Fabric 26.4 reads permissions through Fabric API
-- Older Fabric versions read permissions through `fabric-permissions-api` when it is installed
-- Without a permission mod, and on NeoForge and Forge, the operator level from the table applies.
+- Fabric 26.4 читает права через Fabric API
+- Более старые версии Fabric читают права через `fabric-permissions-api`, если он установлен
+- Без мода прав и на NeoForge и Forge действует уровень оператора из таблицы.
 
-## Settings
+## Настройки
 
-None.
+Нет.
 
-## Supported versions
+## Поддерживаемые версии
 
 - Fabric: 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5, 1.20.6, 1.21, 1.21.1 - 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.2, 26.3, 26.4
 - NeoForge: 1.21.1 - 1.21.8, 1.21.9, 1.21.10, 1.21.11, 26.1, 26.2, 26.3, 26.4
 - Forge: 1.20.1
 
-## Links
+## Ссылки
 
 - [GitHub](https://github.com/NikitaCartes/EasyWhitelist)
 - [Modrinth](https://modrinth.com/mod/easywhitelist)
 - [CurseForge](https://www.curseforge.com/minecraft/mc-mods/easywhitelist)
 - [Discord](https://discord.gg/UY4nhvUzaK)
 
-## Changelog
+## Список изменений
 
-The changelog is on a separate page: [Changelog](Changelog).
+Список изменений находится на отдельной странице: [Список изменений](Changelog).

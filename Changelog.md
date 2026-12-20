@@ -1,98 +1,102 @@
-# EasyWhitelist changelog
+---
+source: cbb0016f9f63eba9c667b8ebabc3904dd618c01b
+---
+
+# Список изменений
 
 [EasyWhitelist](Home)
 
 ## [1.2.2] - 2026-12-17
 
-### Added
+### Добавлено
 
-- Forge 1.20.1 support. Forge uses operator levels, not permissions.
+- Поддержка Forge 1.20.1. На Forge используются уровни оператора, а не права.
 
 ## [1.2.1] - 2026-12-11
 
-### Added
+### Добавлено
 
-- Minecraft 26.4 support.
+- Поддержка Minecraft 26.4.
 
-### Changed
+### Изменено
 
-- On Fabric 26.4, permissions are read through Fabric API instead of `fabric-permissions-api`. The permission names did not change.
+- На Fabric 26.4 права читаются через Fabric API, а не через `fabric-permissions-api`. Названия прав не изменились.
 
 ## [1.2.0] - 2026-11-15
 
-### Added
+### Добавлено
 
-- NeoForge support for Minecraft 1.21.1 - 26.3.
-- Builds of the current version for Fabric 1.20 - 1.21.10.
+- Поддержка NeoForge для Minecraft 1.21.1 - 26.3.
+- Сборки текущей версии для Fabric 1.20 - 1.21.10.
 
 ## [1.1.4] - 2026-03-31
 
-### Added
+### Добавлено
 
-- Minecraft 26.1 - 26.3 support.
+- Поддержка Minecraft 26.1 - 26.3.
 
 ## [1.1.3] - 2025-12-27
 
-### Changed
+### Изменено
 
-- The commands use the real UUID of a player who is online.
+- Команды используют настоящий UUID игрока, если он онлайн.
 
-### Fixed
+### Исправлено
 
-- `/easyban` now kicks a banned player who is online.
+- `/easyban` теперь выгоняет забаненного игрока, если он онлайн.
 
 ## [1.1.2] - 2025-12-12
 
-### Added
+### Добавлено
 
-- Minecraft 1.21.11 support.
+- Поддержка Minecraft 1.21.11.
 
 ## [1.1.1] - 2025-10-03
 
-### Added
+### Добавлено
 
-- Minecraft 1.21.9 and 1.21.10 support.
+- Поддержка Minecraft 1.21.9 и 1.21.10.
 
 ## [1.1.0] - 2025-06-17
 
-### Added
+### Добавлено
 
-- Minecraft 1.21.6 - 1.21.8 support.
+- Поддержка Minecraft 1.21.6 - 1.21.8.
 
-### Changed
+### Изменено
 
-- Without `fabric-permissions-api`, the commands check the operator level.
+- Без `fabric-permissions-api` команды проверяют уровень оператора.
 
-### Removed
+### Удалено
 
-- The mod file no longer includes `fabric-permissions-api` or the Fabric API modules. Install Fabric API separately.
+- Файл мода больше не содержит `fabric-permissions-api` и модули Fabric API. Установите Fabric API отдельно.
 
 ## [1.0.1] - 2022-06-07
 
-### Added
+### Добавлено
 
-- Minecraft 1.19 - 1.19.4 support, and 1.20 - 1.21.5 support (2023-06-04).
+- Поддержка Minecraft 1.19 - 1.19.4 и 1.20 - 1.21.5 (2023-06-04).
 
-### Removed
+### Удалено
 
-- The Fabric API dependency. The mod file includes the Fabric API modules that it uses.
+- Зависимость от Fabric API. Файл мода содержит используемые модули Fabric API.
 
 ## [1.0.0] - 2021-12-30
 
-### Added
+### Добавлено
 
-- Permissions for all commands.
-- Minecraft 1.18.2 support.
+- Права для всех команд.
+- Поддержка Minecraft 1.18.2.
 
 ## [0.2.0] - 2021-10-24
 
-### Added
+### Добавлено
 
-- The commands `/easywhitelist remove`, `/easyban`, `/easypardon`, `/easyop` and `/easydeop`.
-- Minecraft 1.18 and 1.18.1 support (2021-11-30).
+- Команды `/easywhitelist remove`, `/easyban`, `/easypardon`, `/easyop` и `/easydeop`.
+- Поддержка Minecraft 1.18 и 1.18.1 (2021-11-30).
 
 ## [0.1.0] - 2021-10-23
 
-### Added
+### Добавлено
 
-- First release for Fabric 1.17.1, with name-based lists and the command `/easywhitelist add`.
+- Первый выпуск для Fabric 1.17.1, со списками по именам и командой `/easywhitelist add`.
