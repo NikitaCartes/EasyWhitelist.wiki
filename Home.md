@@ -34,7 +34,7 @@ source: a3dfe2257c408feeba7a8088a455ffdade85224d
 |--------------------------------|-----------------------------------------------|-------------------|-----------------------------------------------------|
 | `/easywhitelist add <name>`    | `easywhitelist.commands.easywhitelist.add`    | 3                 | Добавляет имя в белый список.                       |
 | `/easywhitelist remove <name>` | `easywhitelist.commands.easywhitelist.remove` | 3                 | Удаляет имя из белого списка.                       |
-| `/easyban <name> [<reason>]`   | `easywhitelist.commands.easyban`              | 3                 | Банит имя и исключает игрока, если он онлайн.        |
+| `/easyban <name> [<reason>]`   | `easywhitelist.commands.easyban`              | 3                 | Банит имя и кикает игрока, если он онлайн.        |
 | `/easypardon <name>`           | `easywhitelist.commands.easypardon`           | 3                 | Удаляет имя из бан-листа.                           |
 | `/easyop <name>`               | `easywhitelist.commands.easyop`               | 4                 | Добавляет имя в список операторов.                  |
 | `/easydeop <name>`             | `easywhitelist.commands.easydeop`             | 4                 | Удаляет имя из списка операторов.                   |
